@@ -56,7 +56,7 @@ python3 -m uriforge.cli normalize "HTTP://EXAMPLE.COM:80/a/./b/../%7euser"
 
 # Resolve a reference
 python3 -m uriforge.cli resolve "http://a/b/c/d;p?q" "../g"
-# => http://a/g
+# => http://a/b/g
 ```
 
 As a library:

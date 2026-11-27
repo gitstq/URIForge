@@ -56,7 +56,7 @@ python3 -m uriforge.cli normalize "HTTP://EXAMPLE.COM:80/a/./b/../%7euser"
 
 # 參考解析
 python3 -m uriforge.cli resolve "http://a/b/c/d;p?q" "../g"
-# => http://a/g
+# => http://a/b/g
 ```
 
 也可以作為庫使用：

@@ -66,6 +66,13 @@ def build_parser() -> argparse.ArgumentParser:
     dp.add_argument("--no-strict", action="store_true", help="宽松模式")
 
     sub.add_parser("validate", help="校验 URI 合规").add_argument("uri")
+
+    # 允许 -f/--format 出现在子命令之后（SUPPRESS 避免覆盖全局默认值）
+    for sp in sub.choices.values():
+        sp.add_argument(
+            "-f", "--format", choices=["json", "text"], default=argparse.SUPPRESS,
+            help="输出格式",
+        )
     return p
 
 

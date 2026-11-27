@@ -235,6 +235,11 @@ class TestCLI(unittest.TestCase):
         p = self.run_cli("resolve", "http://a/b/c", "../g")
         self.assertIn("http://a/g", p.stdout)
 
+    def test_format_flag_after_subcommand(self):
+        p = self.run_cli("resolve", "http://a/b/c/d;p?q", "../g", "-f", "text")
+        self.assertEqual(p.returncode, 0)
+        self.assertIn("http://a/b/g", p.stdout)
+
     def test_version(self):
         p = self.run_cli("--version")
         self.assertIn("1.0.0", p.stdout)
